@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elan detalları — İkinciƏşyalar</title>
+<meta name="description" content="Elanın ətraflı məlumatı, şəkil qalereyası və satıcı ilə əlaqə">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1B2420;
+    --ink-soft:#3A443C;
+    --paper:#ECE7DA;
+    --paper-high:#F5F2E8;
+    --moss:#445D48;
+    --moss-deep:#31432F;
+    --rust:#B5502D;
+    --rust-deep:#943F22;
+    --mustard:#D6A536;
+    --line:#C9BFA0;
+    --line-soft:#DCD5BF;
+    --white:#FFFFFF;
+
+    --font-display:'Fraunces', serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+
+    --radius:14px;
+    --shadow-card: 0 1px 2px rgba(27,36,32,0.06), 0 8px 24px -12px rgba(27,36,32,0.18);
+    --shadow-lift: 0 4px 8px rgba(27,36,32,0.08), 0 20px 40px -16px rgba(27,36,32,0.28);
+    --container: 1200px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14.5px;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--rust);
+    color:var(--paper-high);
+  }
+  .btn-primary:hover{
+    background:var(--rust-deep);
+    transform:translateY(-1px);
+    box-shadow:var(--shadow-lift);
+  }
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{
+    background:var(--ink);
+    color:var(--paper-high);
+  }
+  .btn-outline-light{
+    background:transparent;
+    border-color:rgba(236,231,218,0.5);
+    color:var(--paper-high);
+  }
+  .btn-outline-light:hover{
+    background:var(--paper-high);
+    color:var(--ink);
+    border-color:var(--paper-high);
+  }
+  .btn-sm{padding:9px 18px;font-size:13px;}
+  .btn-block{width:100%;}
+  .btn:active{transform:scale(0.97);}
+  .btn:disabled{opacity:.5; cursor:not-allowed; transform:none !important;}
+
+  /* ---------- Tag badge ---------- */
+  .tag{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:5px 14px 5px 20px;
+    border-radius:3px 10px 10px 3px;
+    color:var(--paper-high);
+  }
+  .tag::before{
+    content:"";
+    position:absolute;
+    left:8px;
+    top:50%;
+    transform:translateY(-50%);
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.75);
+  }
+  .tag--sale{background:var(--moss);}
+  .tag--barter{background:var(--mustard); color:var(--ink);}
+  .tag--barter::before{background:rgba(27,36,32,0.55);}
+  .tag--donate{background:var(--rust);}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(236,231,218,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    gap:24px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:21px;
+    color:var(--ink);
+    flex-shrink:0;
+  }
+  .logo-mark{
+    width:34px;
+    height:34px;
+    border-radius:8px 8px 8px 2px;
+    background:var(--moss);
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:var(--paper);
+    border-radius:50%;
+    top:7px;
+    left:7px;
+  }
+  .logo span{color:var(--rust);}
+
+  .main-nav{
+    display:flex;
+    align-items:center;
+    gap:2px;
+  }
+  .main-nav a{
+    padding:10px 16px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-radius:999px;
+    transition:background .16s ease, color .16s ease;
+  }
+  .main-nav a:hover{
+    background:rgba(27,36,32,0.06);
+    color:var(--ink);
+  }
+  .main-nav a.active{
+    color:var(--ink);
+    background:rgba(27,36,32,0.08);
+  }
+
+  .header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+  }
+
+  .burger{
+    display:none;
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:transparent;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .burger span, .burger span::before, .burger span::after{
+    content:"";
+    display:block;
+    width:19px;
+    height:2px;
+    background:var(--ink);
+    position:relative;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .burger span::before{position:absolute; top:-6px;}
+  .burger span::after{position:absolute; top:6px;}
+  .burger.open span{background:transparent;}
+  .burger.open span::before{transform:translateY(6px) rotate(45deg);}
+  .burger.open span::after{transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-nav{
+    display:none;
+    flex-direction:column;
+    padding:8px 32px 20px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-high);
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{
+    padding:13px 4px;
+    font-weight:600;
+    font-size:15.5px;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--ink-soft);
+  }
+  .mobile-nav a:last-of-type{border-bottom:none;}
+  .mobile-nav .btn{margin-top:14px; width:100%;}
+
+  @media (max-width: 960px){
+    .main-nav{display:none;}
+    .burger{display:flex;}
+    .header-actions .btn-ghost{display:none;}
+  }
+  @media (max-width: 560px){
+    .header-inner{padding:14px 20px;}
+    .header-actions .btn-primary span.long{display:none;}
+  }
+
+  /* ---------- Breadcrumb ---------- */
+  .breadcrumb{
+    padding:22px 0 0;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .breadcrumb a{font-weight:600; color:var(--ink-soft);}
+  .breadcrumb a:hover{color:var(--rust);}
+  .breadcrumb span{margin:0 6px; opacity:.5;}
+  .breadcrumb .current{color:var(--ink); font-weight:700;}
+
+  /* ---------- Detail layout ---------- */
+  .detail-section{padding:28px 0 76px;}
+  .detail-layout{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:44px;
+    align-items:start;
+  }
+
+  /* Gallery */
+  .gallery{position:sticky; top:96px;}
+  .gallery-main{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--paper-high);
+    box-shadow:var(--shadow-card);
+    height:440px;
+  }
+  .gallery-main img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:opacity .25s ease;
+  }
+  .gallery-main .tag{
+    position:absolute;
+    top:16px; left:16px;
+    z-index:2;
+  }
+  .gallery-nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:42px; height:42px;
+    border-radius:50%;
+    background:rgba(245,242,232,0.9);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    z-index:3;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .gallery-nav-btn:hover{background:var(--paper-high); transform:translateY(-50%) scale(1.06);}
+  .gallery-nav-btn.prev{left:14px;}
+  .gallery-nav-btn.next{right:14px;}
+
+  .thumb-row{
+    display:flex;
+    gap:12px;
+    margin-top:14px;
+  }
+  .thumb{
+    width:78px; height:78px;
+    border-radius:10px;
+    overflow:hidden;
+    border:2px solid transparent;
+    background:var(--paper-high);
+    flex-shrink:0;
+    transition:border-color .15s ease, opacity .15s ease;
+    opacity:.7;
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover;}
+  .thumb:hover{opacity:1;}
+  .thumb.active{border-color:var(--rust); opacity:1;}
+
+  @media (max-width:1100px){
+    .gallery-main{height:380px;}
+  }
+  @media (max-width:900px){
+    .detail-layout{grid-template-columns:1fr;}
+    .gallery{position:static;}
+  }
+  @media (max-width:560px){
+    .gallery-main{height:280px;}
+    .thumb{width:62px; height:62px;}
+  }
+
+  /* Info column */
+  .product-info h1{
+    font-size:clamp(24px,3vw,32px);
+    margin-bottom:14px;
+    line-height:1.2;
+  }
+  .info-meta-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .info-meta-row .dot{
+    width:4px; height:4px; border-radius:50%;
+    background:var(--line);
+  }
+  .info-meta-row svg{vertical-align:-2px; margin-right:4px;}
+
+  .price-box{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    margin-bottom:24px;
+  }
+  .price-box .label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .price-box .value{
+    font-family:var(--font-display);
+    font-size:32px;
+    color:var(--ink);
+  }
+  .price-box .value.sale-price{color:var(--moss-deep);}
+  .price-box .value.barter-price{color:#8A6A17;}
+  .price-box .value.donate-price{color:var(--rust-deep);}
+  .price-box .sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:6px;
+  }
+
+  .spec-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:26px;
+  }
+  .spec-item{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+  }
+  .spec-item .spec-label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .spec-item .spec-value{
+    font-weight:700;
+    font-size:14.5px;
+  }
+
+  .desc-block{margin-bottom:28px;}
+  .desc-block h3{font-size:17px; margin-bottom:10px;}
+  .desc-block p{font-size:14.5px; color:var(--ink-soft); line-height:1.75;}
+
+  /* Seller card */
+  .seller-card{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    margin-bottom:20px;
+  }
+  .seller-top{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .seller-avatar{
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--moss);
+    color:var(--paper-high);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:19px;
+    flex-shrink:0;
+  }
+  .seller-name{font-weight:700; font-size:15.5px;}
+  .seller-rating{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:5px;
+    margin-top:3px;
+  }
+  .seller-rating .stars{color:var(--mustard); letter-spacing:1px;}
+  .seller-stats{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    margin-bottom:18px;
+  }
+  .seller-stats div{text-align:center; flex:1;}
+  .seller-stats b{display:block; font-family:var(--font-display); font-size:18px;}
+  .seller-stats span{font-size:11px; color:var(--ink-soft); font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.04em;}
+  .seller-actions{display:flex; flex-direction:column; gap:10px;}
+
+  /* Contact reveal panel */
+  .contact-reveal{
+    display:none;
+    background:var(--paper);
+    border:1px dashed var(--line);
+    border-radius:12px;
+    padding:16px;
+    margin-top:6px;
+    font-size:14px;
+  }
+  .contact-reveal.show{display:block;}
+  .contact-reveal .c-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .contact-reveal .c-row:last-child{margin-bottom:0;}
+  .contact-reveal a{color:var(--rust); font-weight:700;}
+
+  .safety-note{
+    display:flex;
+    gap:10px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    background:rgba(68,93,72,0.08);
+    border-radius:10px;
+    padding:12px 14px;
+    line-height:1.6;
+  }
+
+  /* ---------- Similar listings ---------- */
+  .similar-section{
+    padding:60px 0 0;
+  }
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:32px;
+    flex-wrap:wrap;
+  }
+  .section-head .kicker{
+    font-family:var(--font-mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--rust);
+    display:block;
+    margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(24px,3.2vw,32px);}
+  .see-all{
+    font-weight:700;
+    font-size:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--ink);
+    border-bottom:2px solid var(--rust);
+    padding-bottom:2px;
+    flex-shrink:0;
+  }
+
+  .listing-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .listing-card{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  .listing-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-lift);
+  }
+  .listing-thumb{
+    position:relative;
+    height:170px;
+    overflow:hidden;
+  }
+  .listing-thumb img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .listing-card:hover .listing-thumb img{transform:scale(1.06);}
+  .listing-thumb .tag{
+    position:absolute;
+    top:12px; left:12px;
+  }
+  .listing-body{padding:16px; display:flex; flex-direction:column; flex:1;}
+  .listing-body h4{font-size:15px; margin-bottom:6px; line-height:1.3;}
+  .listing-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:auto;
+    padding-top:10px;
+  }
+  .listing-price{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--moss-deep);
+  }
+  .listing-loc{font-size:12px; color:var(--ink-soft);}
+
+  @media (max-width:1080px){.listing-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.listing-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    background:var(--ink);
+    color:rgba(236,231,218,0.75);
+    padding:72px 0 28px;
+    margin-top:76px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr repeat(4,1fr);
+    gap:36px;
+    padding-bottom:48px;
+    border-bottom:1px solid rgba(236,231,218,0.14);
+  }
+  .footer-brand .logo{color:var(--paper-high);}
+  .footer-brand p{
+    font-size:14px;
+    line-height:1.7;
+    margin:16px 0 20px;
+    max-width:280px;
+    color:rgba(236,231,218,0.6);
+  }
+  .footer-social{display:flex; gap:10px;}
+  .footer-social a{
+    width:36px; height:36px;
+    border:1px solid rgba(236,231,218,0.2);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+    transition:background .16s ease, border-color .16s ease;
+  }
+  .footer-social a:hover{background:rgba(236,231,218,0.1); border-color:rgba(236,231,218,0.4);}
+  .footer-col h5{
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--paper-high);
+    margin-bottom:18px;
+  }
+  .footer-col ul li{margin-bottom:11px;}
+  .footer-col a{
+    font-size:14px;
+    color:rgba(236,231,218,0.65);
+    transition:color .15s ease;
+  }
+  .footer-col a:hover{color:var(--paper-high);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:26px;
+    font-size:12.5px;
+    color:rgba(236,231,218,0.45);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  @media (max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.footer-grid{grid-template-columns:1fr; gap:30px;}}
+
+  @media (max-width:768px){.wrap{padding:0 20px;}}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;
+    bottom:26px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:var(--paper-high);
+    padding:14px 22px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    box-shadow:var(--shadow-lift);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:300;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a href="index.html" class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      İkinci<span>Əşyalar</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Əsas naviqasiya">
+      <a href="index.html">Ana səhifə</a>
+      <a href="elanlar.html" class="active">Elanlar</a>
+      <a href="elan-yerlesdir.html">Elan yerləşdir</a>
+      <a href="haqqimizda.html">Haqqımızda</a>
+      <a href="faq.html">FAQ</a>
+      <a href="elaqe.html">Əlaqə</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="haqqimizda.html" class="btn btn-ghost btn-sm">Giriş et</a>
+      <a href="elan-yerlesdir.html" class="btn btn-primary btn-sm"><span class="long">+ </span>Elan yerləşdir</a>
+      <button class="burger" id="burgerBtn" aria-label="Menyunu aç" aria-expanded="false" aria-controls="mobileNav">
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobil naviqasiya">
+    <a href="index.html">Ana səhifə</a>
+    <a href="elanlar.html">Elanlar</a>
+    <a href="elan-yerlesdir.html">Elan yerləşdir</a>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="faq.html">FAQ</a>
+    <a href="elaqe.html">Əlaqə</a>
+    <a href="elan-yerlesdir.html" class="btn btn-primary">+ Elan yerləşdir</a>
+  </nav>
+</header>
+
+<!-- ================= BREADCRUMB ================= -->
+<div class="breadcrumb wrap">
+  <a href="index.html">Ana səhifə</a>
+  <span>/</span>
+  <a href="elanlar.html">Elanlar</a>
+  <span>/</span>
+  <span class="current" id="crumbTitle">Elan</span>
+</div>
+
+<!-- ================= DETAIL ================= -->
+<section class="detail-section">
+  <div class="wrap">
+    <div class="detail-layout">
+
+      <!-- GALLERY -->
+      <div class="gallery">
+        <div class="gallery-main">
+          <span class="tag" id="galleryTag">Satış</span>
+          <button class="gallery-nav-btn prev" id="prevBtn" aria-label="Əvvəlki şəkil">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <img id="mainImage" src="" alt="Məhsul şəkli">
+          <button class="gallery-nav-btn next" id="nextBtn" aria-label="Növbəti şəkil">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="thumb-row" id="thumbRow"></div>
+      </div>
+
+      <!-- INFO -->
+      <div class="product-info">
+        <h1 id="productTitle">Yüklənir...</h1>
+        <div class="info-meta-row">
+          <span id="productCat">—</span>
+          <span class="dot"></span>
+          <span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            <span id="productCity">—</span>
+          </span>
+          <span class="dot"></span>
+          <span id="productDate">2 gün əvvəl əlavə edilib</span>
+        </div>
+
+        <div class="price-box">
+          <div class="label">Qiymət</div>
+          <div class="value" id="priceValue">—</div>
+          <div class="sub" id="priceSub">Qiymət razılaşma yolu ilə dəqiqləşdirilə bilər.</div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-label">Vəziyyəti</div>
+            <div class="spec-value" id="productCondition">—</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Kateqoriya</div>
+            <div class="spec-value" id="productCat2">—</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Şəhər</div>
+            <div class="spec-value" id="productCity2">—</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Elan növü</div>
+            <div class="spec-value" id="productType">—</div>
+          </div>
+        </div>
+
+        <div class="desc-block">
+          <h3>Təsvir</h3>
+          <p id="productDesc">Yüklənir...</p>
+        </div>
+
+        <!-- SELLER -->
+        <div class="seller-card">
+          <div class="seller-top">
+            <div class="seller-avatar" id="sellerInitial">A</div>
+            <div>
+              <div class="seller-name" id="sellerName">—</div>
+              <div class="seller-rating">
+                <span class="stars">★★★★★</span>
+                <span id="sellerRating">4.9</span>
+              </div>
+            </div>
+          </div>
+          <div class="seller-stats">
+            <div><b id="sellerListings">24</b><span>Elan</span></div>
+            <div><b id="sellerDeals">57</b><span>Uğurlu əməliyyat</span></div>
+            <div><b id="sellerYears">2</b><span>İl üzv</span></div>
+          </div>
+          <div class="seller-actions">
+            <button class="btn btn-primary btn-block" id="contactBtn">Satıcı ilə əlaqə saxla</button>
+            <a href="elaqe.html" class="btn btn-ghost btn-block">Şikayət et</a>
+          </div>
+          <div class="contact-reveal" id="contactReveal">
+            <div class="c-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.79.67 2.65a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.43-1.24a2 2 0 0 1 2.11-.45c.86.32 1.75.55 2.65.67A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+994501234567">+994 50 123 45 67</a>
+            </div>
+            <div class="c-row">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+              <a href="mailto:seller@ikinciesyalar.az">seller@ikinciesyalar.az</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="safety-note">
+          <span>🛡️</span>
+          <span>Təhlükəsizlik məsləhəti: görüşü açıq, ictimai yerdə təyin edin, əşyanı əvvəlcədən diqqətlə yoxlayın və heç vaxt ödənişi qabaqcadan etməyin.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIMILAR LISTINGS ================= -->
+<section class="similar-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Bənzər elanlar</span>
+        <h2>Bunlar da xoşuna gələ bilər</h2>
+      </div>
+      <a href="elanlar.html" class="see-all">Bütün elanlar →</a>
+    </div>
+    <div class="listing-grid" id="similarGrid"></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          İkinci<span style="color:var(--mustard);">Əşyalar</span>
+        </a>
+        <p>İkinci əl əşyaların satışı, barteri və ianəsi üçün Azərbaycanın etibarlı platforması.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="TikTok">tt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Naviqasiya</h5>
+        <ul>
+          <li><a href="index.html">Ana səhifə</a></li>
+          <li><a href="elanlar.html">Elanlar</a></li>
+          <li><a href="elan-yerlesdir.html">Elan yerləşdir</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Şirkət</h5>
+        <ul>
+          <li><a href="haqqimizda.html">Haqqımızda</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Kateqoriyalar</h5>
+        <ul>
+          <li><a href="elanlar.html">Mebel</a></li>
+          <li><a href="elanlar.html">Elektronika</a></li>
+          <li><a href="elanlar.html">Geyim</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Əlaqə</h5>
+        <ul>
+          <li><a href="tel:+994000000000">+994 00 000 00 00</a></li>
+          <li><a href="mailto:info@ikinciesyalar.az">info@ikinciesyalar.az</a></li>
+          <li><a href="elaqe.html">Bakı, Azərbaycan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 İkinciƏşyalar. Bütün hüquqlar qorunur.</span>
+      <span>Yaşıl gələcək üçün — yenidən istifadə et.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Əlaqə məlumatı göstərildi</div>
+
+<script>
+  /* ---------- Mobile menu ---------- */
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    burgerBtn.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- Demo data ---------- */
+  const LISTINGS = [
+    {id:1, title:'Dəri kreslo, qəhvəyi rəng', cat:'Mebel', city:'Bakı', type:'sale', price:120, condition:'Əla', seller:'Aygün M.',
+      desc:'Az istifadə olunmuş, əsl dəridən hazırlanmış rahat kreslo. Heç bir cırıq və ya ləkə yoxdur, ev şəraitində saxlanılıb. Ölçüləri standart oturacaqla eynidir, hər hansı intryerə rahat uyğunlaşır.',
+      images:['https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=80','https://images.unsplash.com/photo-1567016432779-094069958ea5?w=900&q=80','https://images.unsplash.com/photo-1519947486511-46149fa0a254?w=900&q=80']},
+    {id:2, title:'Dağ velosipedi, 26"', cat:'Ev əşyaları', city:'Gəncə', type:'barter', price:0, condition:'Yaxşı', seller:'Elvin R.',
+      desc:'26 ölçülü dağ velosipedi, tam işlək vəziyyətdə. Əvəzində noutbuk və ya smartfon təklifinə baxıla bilər. Tormozlar və sürətlər yaxınlarda yoxlanılıb.',
+      images:['https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80','https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=900&q=80','https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=80']},
+    {id:3, title:'Uşaq geyimləri, 2-4 yaş', cat:'Uşaq əşyaları', city:'Sumqayıt', type:'donate', price:0, condition:'Yaxşı', seller:'Nərmin S.',
+      desc:'2-4 yaş aralığı üçün 10-a yaxın uşaq geyimi dəsti — pulsuz ianə olaraq verilir. Hamısı təmiz və geyilməyə hazır vəziyyətdədir.',
+      images:['https://images.unsplash.com/photo-1519874179391-88d17e2ed0d9?w=900&q=80','https://images.unsplash.com/photo-1522771930-78848d9293e8?w=900&q=80','https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=900&q=80']},
+    {id:4, title:'Simsiz qulaqlıq, orijinal', cat:'Elektronika', city:'Bakı', type:'sale', price:65, condition:'Əla', seller:'Tural H.',
+      desc:'Orijinal qutusu və aksesuarları ilə birlikdə satılır. Batareya işləmə müddəti hələ də əla vəziyyətdədir, heç bir problemi yoxdur.',
+      images:['https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=900&q=80','https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=900&q=80','https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=900&q=80']},
+    {id:5, title:'Vintage taxta stul', cat:'Mebel', city:'Bakı', type:'sale', price:45, condition:'Orta', seller:'Aygün M.',
+      desc:'Retro üslublu taxta stul, kiçik cızıqlar var lakin struktur tam sağlamdır. Dekorativ interyer üçün əla seçimdir.',
+      images:['https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80','https://images.unsplash.com/photo-1503602642458-232111445657?w=900&q=80','https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=900&q=80']},
+    {id:6, title:'Kitab dəsti (12 ədəd)', cat:'Kitablar', city:'Şəki', type:'barter', price:0, condition:'Yaxşı', seller:'Rəşad Q.',
+      desc:'Klassik ədəbiyyat üzrə 12 kitabdan ibarət dəst. Əvəzində detektiv janrında kitablar və ya jurnal kolleksiyası maraqlıdır.',
+      images:['https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=900&q=80','https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=900&q=80','https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=900&q=80']},
+    {id:7, title:'Qadın dəri çantası', cat:'Geyim', city:'Bakı', type:'sale', price:38, condition:'Əla', seller:'Nərmin S.',
+      desc:'Az istifadə olunmuş, əsl dəridən çanta. Rəngi solmayıb, bağlayıcıları tam işlək vəziyyətdədir.',
+      images:['https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=900&q=80','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80','https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=80']},
+    {id:8, title:'Mətbəx qab dəsti', cat:'Ev əşyaları', city:'Lənkəran', type:'donate', price:0, condition:'Yaxşı', seller:'Elvin R.',
+      desc:'12 hissədən ibarət mətbəx qab-qacaq dəsti, ehtiyacı olan ailəyə pulsuz veriləcək.',
+      images:['https://images.unsplash.com/photo-1584990347449-a5d9f800a783?w=900&q=80','https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=900&q=80','https://images.unsplash.com/photo-1584990347498-7dee4b21e0a6?w=900&q=80']},
+  ];
+
+  const TYPE_LABEL = {sale:'Satış', barter:'Barter', donate:'İanə'};
+
+  /* ---------- Load listing by id from URL ---------- */
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'), 10) || 1;
+  const item = LISTINGS.find(l => l.id === id) || LISTINGS[0];
+
+  /* similar = same category, different id */
+  const similar = LISTINGS.filter(l => l.cat === item.cat && l.id !== item.id)
+    .concat(LISTINGS.filter(l => l.cat !== item.cat && l.id !== item.id))
+    .slice(0, 4);
+
+  let currentImg = 0;
+
+  function fillPage(){
+    document.title = item.title + ' — İkinciƏşyalar';
+    document.getElementById('crumbTitle').textContent = item.title;
+    document.getElementById('productTitle').textContent = item.title;
+    document.getElementById('productCat').textContent = item.cat;
+    document.getElementById('productCity').textContent = item.city;
+    document.getElementById('productCondition').textContent = item.condition;
+    document.getElementById('productCat2').textContent = item.cat;
+    document.getElementById('productCity2').textContent = item.city;
+    document.getElementById('productType').textContent = TYPE_LABEL[item.type];
+    document.getElementById('productDesc').textContent = item.desc;
+
+    const galleryTag = document.getElementById('galleryTag');
+    galleryTag.textContent = TYPE_LABEL[item.type];
+    galleryTag.className = 'tag tag--' + item.type;
+
+    const priceValue = document.getElementById('priceValue');
+    const priceSub = document.getElementById('priceSub');
+    if (item.type === 'sale'){
+      priceValue.textContent = item.price + ' AZN';
+      priceValue.className = 'value sale-price';
+      priceSub.textContent = 'Qiymət razılaşma yolu ilə dəqiqləşdirilə bilər.';
+    } else if (item.type === 'barter'){
+      priceValue.textContent = 'Barter';
+      priceValue.className = 'value barter-price';
+      priceSub.textContent = 'Sahibi əşya qarşılığında dəyişməyə hazırdır.';
+    } else {
+      priceValue.textContent = 'Pulsuz — İanə';
+      priceValue.className = 'value donate-price';
+      priceSub.textContent = 'Bu əşya ehtiyacı olana pulsuz bağışlanır.';
+    }
+
+    document.getElementById('sellerName').textContent = item.seller;
+    document.getElementById('sellerInitial').textContent = item.seller.charAt(0);
+
+    renderGallery();
+    renderSimilar();
+  }
+
+  function renderGallery(){
+    const mainImage = document.getElementById('mainImage');
+    const thumbRow = document.getElementById('thumbRow');
+    mainImage.src = item.images[currentImg];
+    mainImage.alt = item.title;
+
+    thumbRow.innerHTML = item.images.map((src, i) => `
+      <button class="thumb ${i === currentImg ? 'active' : ''}" data-index="${i}" aria-label="Şəkil ${i+1}">
+        <img src="${src}" alt="${item.title} - şəkil ${i+1}">
+      </button>
+    `).join('');
+
+    thumbRow.querySelectorAll('.thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentImg = parseInt(btn.dataset.index, 10);
+        updateGallery();
+      });
+    });
+  }
+
+  function updateGallery(){
+    const mainImage = document.getElementById('mainImage');
+    mainImage.style.opacity = 0;
+    setTimeout(() => {
+      mainImage.src = item.images[currentImg];
+      mainImage.style.opacity = 1;
+    }, 120);
+    document.querySelectorAll('.thumb').forEach((t, i) => {
+      t.classList.toggle('active', i === currentImg);
+    });
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => {
+    currentImg = (currentImg - 1 + item.images.length) % item.images.length;
+    updateGallery();
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    currentImg = (currentImg + 1) % item.images.length;
+    updateGallery();
+  });
+
+  /* keyboard arrows for gallery */
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+    if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+  });
+
+  /* ---------- Contact button ---------- */
+  const contactBtn = document.getElementById('contactBtn');
+  const contactReveal = document.getElementById('contactReveal');
+  const toast = document.getElementById('toast');
+
+  contactBtn.addEventListener('click', () => {
+    const isShowing = contactReveal.classList.toggle('show');
+    contactBtn.textContent = isShowing ? 'Əlaqəni gizlət' : 'Satıcı ilə əlaqə saxla';
+    if (isShowing){
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  });
+
+  /* ---------- Similar listings ---------- */
+  function cardHTML(l){
+    const priceLabel = l.type === 'sale' ? (l.price + ' AZN') : (l.type === 'barter' ? 'Barter' : 'Pulsuz');
+    return `
+      <article class="listing-card">
+        <a href="detal.html?id=${l.id}">
+          <div class="listing-thumb">
+            <span class="tag tag--${l.type}">${TYPE_LABEL[l.type]}</span>
+            <img src="${l.images[0]}" alt="${l.title}">
+          </div>
+          <div class="listing-body">
+            <h4>${l.title}</h4>
+            <div class="listing-meta">
+              <span class="listing-price">${priceLabel}</span>
+              <span class="listing-loc">${l.city}</span>
+            </div>
+          </div>
+        </a>
+      </article>
+    `;
+  }
+
+  function renderSimilar(){
+    document.getElementById('similarGrid').innerHTML = similar.map(cardHTML).join('');
+  }
+
+  fillPage();
+</script>
+
+</body>
+</html>

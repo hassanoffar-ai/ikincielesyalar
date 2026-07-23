@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elan yerləşdir — İkinciƏşyalar</title>
+<meta name="description" content="Satış, barter və ya ianə elanını pulsuz yerləşdir">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1B2420;
+    --ink-soft:#3A443C;
+    --paper:#ECE7DA;
+    --paper-high:#F5F2E8;
+    --moss:#445D48;
+    --moss-deep:#31432F;
+    --rust:#B5502D;
+    --rust-deep:#943F22;
+    --mustard:#D6A536;
+    --line:#C9BFA0;
+    --line-soft:#DCD5BF;
+    --white:#FFFFFF;
+    --danger:#B23A3A;
+
+    --font-display:'Fraunces', serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+
+    --radius:14px;
+    --shadow-card: 0 1px 2px rgba(27,36,32,0.06), 0 8px 24px -12px rgba(27,36,32,0.18);
+    --shadow-lift: 0 4px 8px rgba(27,36,32,0.08), 0 20px 40px -16px rgba(27,36,32,0.28);
+    --container: 1200px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  :focus-visible{outline:2px solid var(--rust); outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14.5px;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--rust); color:var(--paper-high);}
+  .btn-primary:hover{background:var(--rust-deep); transform:translateY(-1px); box-shadow:var(--shadow-lift);}
+  .btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper-high);}
+  .btn-sm{padding:9px 18px;font-size:13px;}
+  .btn-lg{padding:16px 34px; font-size:15.5px;}
+  .btn-block{width:100%;}
+  .btn:active{transform:scale(0.97);}
+  .btn:disabled{opacity:.55; cursor:not-allowed; transform:none !important; box-shadow:none !important;}
+
+  /* ---------- Tag badge ---------- */
+  .tag{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:5px 14px 5px 20px;
+    border-radius:3px 10px 10px 3px;
+    color:var(--paper-high);
+  }
+  .tag::before{
+    content:"";
+    position:absolute; left:8px; top:50%;
+    transform:translateY(-50%);
+    width:5px; height:5px; border-radius:50%;
+    background:rgba(255,255,255,0.75);
+  }
+  .tag--sale{background:var(--moss);}
+  .tag--barter{background:var(--mustard); color:var(--ink);}
+  .tag--barter::before{background:rgba(27,36,32,0.55);}
+  .tag--donate{background:var(--rust);}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(236,231,218,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; gap:24px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--font-display); font-weight:700; font-size:21px;
+    color:var(--ink); flex-shrink:0;
+  }
+  .logo-mark{
+    width:34px; height:34px;
+    border-radius:8px 8px 8px 2px;
+    background:var(--moss);
+    position:relative; flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:""; position:absolute;
+    width:8px; height:8px; background:var(--paper);
+    border-radius:50%; top:7px; left:7px;
+  }
+  .logo span{color:var(--rust);}
+
+  .main-nav{display:flex; align-items:center; gap:2px;}
+  .main-nav a{
+    padding:10px 16px; font-size:14.5px; font-weight:600;
+    color:var(--ink-soft); border-radius:999px;
+    transition:background .16s ease, color .16s ease;
+  }
+  .main-nav a:hover{background:rgba(27,36,32,0.06); color:var(--ink);}
+  .main-nav a.active{color:var(--ink); background:rgba(27,36,32,0.08);}
+
+  .header-actions{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+
+  .burger{
+    display:none; width:42px; height:42px; border-radius:10px;
+    border:1.5px solid var(--line); background:transparent;
+    align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .burger span, .burger span::before, .burger span::after{
+    content:""; display:block; width:19px; height:2px;
+    background:var(--ink); position:relative;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .burger span::before{position:absolute; top:-6px;}
+  .burger span::after{position:absolute; top:6px;}
+  .burger.open span{background:transparent;}
+  .burger.open span::before{transform:translateY(6px) rotate(45deg);}
+  .burger.open span::after{transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-nav{
+    display:none; flex-direction:column;
+    padding:8px 32px 20px; border-bottom:1px solid var(--line);
+    background:var(--paper-high);
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{
+    padding:13px 4px; font-weight:600; font-size:15.5px;
+    border-bottom:1px solid var(--line-soft); color:var(--ink-soft);
+  }
+  .mobile-nav a:last-of-type{border-bottom:none;}
+  .mobile-nav .btn{margin-top:14px; width:100%;}
+
+  @media (max-width: 960px){
+    .main-nav{display:none;}
+    .burger{display:flex;}
+    .header-actions .btn-ghost{display:none;}
+  }
+  @media (max-width: 560px){
+    .header-inner{padding:14px 20px;}
+    .header-actions .btn-primary span.long{display:none;}
+  }
+
+  /* ---------- Page hero ---------- */
+  .page-hero{
+    padding:52px 0 36px;
+    background:
+      radial-gradient(ellipse 60% 60% at 90% 0%, rgba(214,165,54,0.14), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 0% 100%, rgba(68,93,72,0.12), transparent 60%);
+  }
+  .page-hero .kicker{
+    font-family:var(--font-mono); font-size:12px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--rust); display:block; margin-bottom:10px;
+  }
+  .page-hero h1{font-size:clamp(30px,4vw,44px); margin-bottom:10px;}
+  .page-hero p{color:var(--ink-soft); font-size:15.5px; max-width:540px;}
+
+  /* ---------- Form layout ---------- */
+  .form-section{padding:12px 0 80px;}
+  .form-layout{
+    display:grid;
+    grid-template-columns:1fr 340px;
+    gap:36px;
+    align-items:start;
+  }
+
+  .form-card{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:34px;
+  }
+
+  .form-block{margin-bottom:32px;}
+  .form-block:last-child{margin-bottom:0;}
+  .form-block-head{margin-bottom:16px;}
+  .form-block-head .num{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--rust);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    display:block;
+    margin-bottom:4px;
+  }
+  .form-block-head h3{font-size:18px;}
+
+  /* Type selector */
+  .type-select-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .type-option{
+    position:relative;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:18px 16px;
+    background:var(--paper);
+    text-align:left;
+    transition:border-color .16s ease, background .16s ease, transform .16s ease;
+  }
+  .type-option:hover{transform:translateY(-2px);}
+  .type-option input{
+    position:absolute;
+    opacity:0;
+    inset:0;
+    cursor:pointer;
+    margin:0;
+  }
+  .type-option .dot{
+    width:10px; height:10px; border-radius:50%;
+    margin-bottom:10px;
+  }
+  .type-option.sale .dot{background:var(--moss);}
+  .type-option.barter .dot{background:var(--mustard);}
+  .type-option.donate .dot{background:var(--rust);}
+  .type-option .t-title{font-weight:700; font-size:15px; margin-bottom:4px;}
+  .type-option .t-sub{font-size:12.5px; color:var(--ink-soft);}
+  .type-option.selected{
+    border-color:var(--ink);
+    background:var(--paper-high);
+    box-shadow:0 0 0 1px var(--ink);
+  }
+  @media (max-width:640px){.type-select-grid{grid-template-columns:1fr;}}
+
+  /* Image upload */
+  .upload-zone{
+    border:1.5px dashed var(--line);
+    border-radius:12px;
+    padding:30px 20px;
+    text-align:center;
+    background:var(--paper);
+    cursor:pointer;
+    transition:border-color .16s ease, background .16s ease;
+  }
+  .upload-zone:hover, .upload-zone.dragover{
+    border-color:var(--moss);
+    background:rgba(68,93,72,0.05);
+  }
+  .upload-zone .up-icon{font-size:26px; margin-bottom:8px;}
+  .upload-zone .up-title{font-weight:700; font-size:14.5px; margin-bottom:4px;}
+  .upload-zone .up-sub{font-size:12.5px; color:var(--ink-soft);}
+  .upload-zone input[type="file"]{display:none;}
+
+  .preview-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(96px,1fr));
+    gap:12px;
+    margin-top:16px;
+  }
+  .preview-item{
+    position:relative;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    aspect-ratio:1/1;
+    background:var(--paper);
+  }
+  .preview-item img{width:100%; height:100%; object-fit:cover;}
+  .preview-remove{
+    position:absolute;
+    top:5px; right:5px;
+    width:22px; height:22px;
+    border-radius:50%;
+    background:rgba(27,36,32,0.75);
+    color:var(--paper-high);
+    border:none;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px;
+    line-height:1;
+  }
+  .preview-item .cover-badge{
+    position:absolute;
+    bottom:5px; left:5px;
+    font-family:var(--font-mono);
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    background:var(--ink);
+    color:var(--paper-high);
+    padding:2px 6px;
+    border-radius:4px;
+  }
+
+  /* Fields */
+  .field-group{margin-bottom:18px;}
+  .field-group:last-child{margin-bottom:0;}
+  .field-group label{
+    display:block;
+    font-weight:700;
+    font-size:13.5px;
+    margin-bottom:8px;
+  }
+  .field-group label .opt{
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:12px;
+  }
+  .field-group input[type="text"],
+  .field-group input[type="number"],
+  .field-group input[type="tel"],
+  .field-group input[type="email"],
+  .field-group select,
+  .field-group textarea{
+    width:100%;
+    padding:13px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:14.5px;
+    font-weight:600;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .field-group textarea{resize:vertical; min-height:110px; font-weight:500; line-height:1.6;}
+  .field-group select{appearance:none; cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%233A443C' stroke-width='2.4'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:38px;
+  }
+  .field-group input:focus, .field-group select:focus, .field-group textarea:focus{
+    outline:none;
+    border-color:var(--rust);
+    background:var(--paper-high);
+  }
+  .field-group input.error, .field-group select.error, .field-group textarea.error{
+    border-color:var(--danger);
+  }
+  .error-msg{
+    display:none;
+    color:var(--danger);
+    font-size:12.5px;
+    font-weight:600;
+    margin-top:6px;
+  }
+  .error-msg.show{display:block;}
+
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:560px){.field-row{grid-template-columns:1fr;}}
+
+  .price-input-wrap{position:relative;}
+  .price-input-wrap input{padding-right:56px;}
+  .price-input-wrap .suffix{
+    position:absolute;
+    right:14px; top:50%; transform:translateY(-50%);
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:700;
+  }
+
+  .conditional-field{
+    display:none;
+  }
+  .conditional-field.show{
+    display:block;
+    animation:fadeSlide .25s ease;
+  }
+  @keyframes fadeSlide{
+    from{opacity:0; transform:translateY(-6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .donate-note{
+    display:none;
+    background:rgba(181,80,45,0.08);
+    border:1px solid rgba(181,80,45,0.25);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    color:var(--rust-deep);
+    font-weight:600;
+  }
+  .donate-note.show{display:block; animation:fadeSlide .25s ease;}
+
+  .checkbox-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-top:20px;
+  }
+  .checkbox-row input{
+    width:18px; height:18px;
+    accent-color:var(--rust);
+    margin-top:2px;
+    flex-shrink:0;
+  }
+  .checkbox-row label{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    font-weight:500;
+    line-height:1.6;
+  }
+  .checkbox-row a{color:var(--rust); font-weight:700;}
+
+  .form-submit-row{
+    margin-top:30px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .form-note{font-size:12.5px; color:var(--ink-soft);}
+
+  /* ---------- Sidebar preview ---------- */
+  .side-preview{position:sticky; top:96px;}
+  .preview-card{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+    margin-bottom:20px;
+  }
+  .preview-card-thumb{
+    height:170px;
+    background:var(--paper);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .preview-card-thumb img{width:100%; height:100%; object-fit:cover;}
+  .preview-card-thumb .placeholder{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:var(--font-mono);
+    text-align:center;
+    padding:0 20px;
+  }
+  .preview-card-thumb .tag{position:absolute; top:12px; left:12px;}
+  .preview-card-body{padding:16px;}
+  .preview-card-body h4{
+    font-size:15px;
+    margin-bottom:6px;
+    min-height:20px;
+  }
+  .preview-card-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:10px;
+  }
+  .preview-card-price{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--moss-deep);
+  }
+  .preview-card-loc{font-size:12px; color:var(--ink-soft);}
+
+  .tips-card{
+    background:var(--ink);
+    border-radius:var(--radius);
+    padding:22px;
+    color:rgba(236,231,218,0.85);
+  }
+  .tips-card h4{color:var(--paper-high); font-size:15.5px; margin-bottom:14px;}
+  .tips-card ul{display:flex; flex-direction:column; gap:11px;}
+  .tips-card li{
+    font-size:13px;
+    line-height:1.6;
+    padding-left:18px;
+    position:relative;
+  }
+  .tips-card li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    color:var(--mustard);
+    font-weight:700;
+  }
+
+  @media (max-width:960px){
+    .form-layout{grid-template-columns:1fr;}
+    .side-preview{position:static;}
+  }
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    background:var(--ink);
+    color:rgba(236,231,218,0.75);
+    padding:72px 0 28px;
+    margin-top:20px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr repeat(4,1fr);
+    gap:36px;
+    padding-bottom:48px;
+    border-bottom:1px solid rgba(236,231,218,0.14);
+  }
+  .footer-brand .logo{color:var(--paper-high);}
+  .footer-brand p{
+    font-size:14px; line-height:1.7; margin:16px 0 20px;
+    max-width:280px; color:rgba(236,231,218,0.6);
+  }
+  .footer-social{display:flex; gap:10px;}
+  .footer-social a{
+    width:36px; height:36px; border:1px solid rgba(236,231,218,0.2);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:14px; transition:background .16s ease, border-color .16s ease;
+  }
+  .footer-social a:hover{background:rgba(236,231,218,0.1); border-color:rgba(236,231,218,0.4);}
+  .footer-col h5{
+    font-family:var(--font-mono); text-transform:uppercase; font-size:12px;
+    letter-spacing:.06em; color:var(--paper-high); margin-bottom:18px;
+  }
+  .footer-col ul li{margin-bottom:11px;}
+  .footer-col a{font-size:14px; color:rgba(236,231,218,0.65); transition:color .15s ease;}
+  .footer-col a:hover{color:var(--paper-high);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:26px; font-size:12.5px; color:rgba(236,231,218,0.45);
+    flex-wrap:wrap; gap:10px;
+  }
+  @media (max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.footer-grid{grid-template-columns:1fr; gap:30px;}}
+  @media (max-width:768px){.wrap{padding:0 20px;} .form-card{padding:22px;}}
+
+  /* ---------- Success toast/modal ---------- */
+  .success-overlay{
+    position:fixed; inset:0;
+    background:rgba(27,36,32,0.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:400;
+    padding:20px;
+  }
+  .success-overlay.show{display:flex;}
+  .success-modal{
+    background:var(--paper-high);
+    border-radius:18px;
+    padding:40px 34px;
+    max-width:400px;
+    text-align:center;
+    box-shadow:var(--shadow-lift);
+  }
+  .success-icon{
+    width:60px; height:60px;
+    border-radius:50%;
+    background:var(--moss);
+    color:var(--paper-high);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px;
+    font-size:28px;
+  }
+  .success-modal h3{font-size:21px; margin-bottom:10px;}
+  .success-modal p{font-size:14px; color:var(--ink-soft); margin-bottom:24px; line-height:1.6;}
+  .success-modal .btn{width:100%;}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a href="index.html" class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      İkinci<span>Əşyalar</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Əsas naviqasiya">
+      <a href="index.html">Ana səhifə</a>
+      <a href="elanlar.html">Elanlar</a>
+      <a href="elan-yerlesdir.html" class="active">Elan yerləşdir</a>
+      <a href="haqqimizda.html">Haqqımızda</a>
+      <a href="faq.html">FAQ</a>
+      <a href="elaqe.html">Əlaqə</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="haqqimizda.html" class="btn btn-ghost btn-sm">Giriş et</a>
+      <a href="elan-yerlesdir.html" class="btn btn-primary btn-sm"><span class="long">+ </span>Elan yerləşdir</a>
+      <button class="burger" id="burgerBtn" aria-label="Menyunu aç" aria-expanded="false" aria-controls="mobileNav">
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobil naviqasiya">
+    <a href="index.html">Ana səhifə</a>
+    <a href="elanlar.html">Elanlar</a>
+    <a href="elan-yerlesdir.html">Elan yerləşdir</a>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="faq.html">FAQ</a>
+    <a href="elaqe.html">Əlaqə</a>
+    <a href="elan-yerlesdir.html" class="btn btn-primary">+ Elan yerləşdir</a>
+  </nav>
+</header>
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Pulsuz və sürətli</span>
+    <h1>Elanını yerləşdir</h1>
+    <p>Əşyanı sat, dəyiş və ya bağışla — formu doldur, elanın bir neçə dəqiqəyə aktiv olsun.</p>
+  </div>
+</section>
+
+<!-- ================= FORM ================= -->
+<section class="form-section">
+  <div class="wrap">
+    <div class="form-layout">
+
+      <!-- FORM CARD -->
+      <form class="form-card" id="listingForm" novalidate>
+
+        <!-- Elan növü -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="num">01</span>
+            <h3>Elan növünü seç</h3>
+          </div>
+          <div class="type-select-grid" id="typeSelectGrid">
+            <label class="type-option sale selected">
+              <input type="radio" name="listingType" value="sale" checked>
+              <span class="dot"></span>
+              <div class="t-title">Satış</div>
+              <div class="t-sub">Qiymət qoy, pulunu qazan</div>
+            </label>
+            <label class="type-option barter">
+              <input type="radio" name="listingType" value="barter">
+              <span class="dot"></span>
+              <div class="t-title">Barter</div>
+              <div class="t-sub">Əşyanı əşya ilə dəyiş</div>
+            </label>
+            <label class="type-option donate">
+              <input type="radio" name="listingType" value="donate">
+              <span class="dot"></span>
+              <div class="t-title">İanə</div>
+              <div class="t-sub">Ehtiyacı olana bağışla</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Şəkillər -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="num">02</span>
+            <h3>Şəkillər</h3>
+          </div>
+          <div class="upload-zone" id="uploadZone">
+            <div class="up-icon">📷</div>
+            <div class="up-title">Şəkilləri bura sürüklə və ya klikləyib seç</div>
+            <div class="up-sub">JPG, PNG — maksimum 5 şəkil</div>
+            <input type="file" id="imageInput" accept="image/*" multiple>
+          </div>
+          <div class="preview-grid" id="previewGrid"></div>
+          <div class="error-msg" id="imageError">Zəhmət olmasa ən azı 1 şəkil əlavə edin.</div>
+        </div>
+
+        <!-- Elan məlumatları -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="num">03</span>
+            <h3>Elan məlumatları</h3>
+          </div>
+
+          <div class="field-group">
+            <label for="title">Elan başlığı</label>
+            <input type="text" id="title" name="title" placeholder="Məs: Dəri kreslo, qəhvəyi rəng" maxlength="80">
+            <div class="error-msg" id="titleError">Başlıq ən azı 5 simvol olmalıdır.</div>
+          </div>
+
+          <div class="field-group">
+            <label for="description">Təsvir</label>
+            <textarea id="description" name="description" placeholder="Əşyanın vəziyyəti, ölçüləri və digər detalları qeyd edin..."></textarea>
+            <div class="error-msg" id="descriptionError">Təsvir ən azı 15 simvol olmalıdır.</div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="category">Kateqoriya</label>
+              <select id="category" name="category">
+                <option value="">Seçin</option>
+                <option value="Mebel">Mebel</option>
+                <option value="Elektronika">Elektronika</option>
+                <option value="Geyim">Geyim</option>
+                <option value="Kitablar">Kitablar</option>
+                <option value="Uşaq əşyaları">Uşaq əşyaları</option>
+                <option value="Ev əşyaları">Ev əşyaları</option>
+              </select>
+              <div class="error-msg" id="categoryError">Kateqoriya seçin.</div>
+            </div>
+            <div class="field-group">
+              <label for="city">Şəhər</label>
+              <select id="city" name="city">
+                <option value="">Seçin</option>
+                <option value="Bakı">Bakı</option>
+                <option value="Gəncə">Gəncə</option>
+                <option value="Sumqayıt">Sumqayıt</option>
+                <option value="Şəki">Şəki</option>
+                <option value="Lənkəran">Lənkəran</option>
+              </select>
+              <div class="error-msg" id="cityError">Şəhər seçin.</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="condition">Məhsulun vəziyyəti</label>
+            <select id="condition" name="condition">
+              <option value="">Seçin</option>
+              <option value="Yeni">Yeni</option>
+              <option value="Əla">Əla</option>
+              <option value="Yaxşı">Yaxşı</option>
+              <option value="Orta">Orta</option>
+            </select>
+            <div class="error-msg" id="conditionError">Vəziyyət seçin.</div>
+          </div>
+        </div>
+
+        <!-- Növə görə sahələr -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="num">04</span>
+            <h3>Şərtlər</h3>
+          </div>
+
+          <!-- Qiymət (yalnız Satış) -->
+          <div class="field-group conditional-field show" id="priceField">
+            <label for="price">Qiymət <span class="opt">(AZN)</span></label>
+            <div class="price-input-wrap">
+              <input type="number" id="price" name="price" placeholder="0" min="0">
+              <span class="suffix">AZN</span>
+            </div>
+            <div class="error-msg" id="priceError">Zəhmət olmasa düzgün qiymət daxil edin.</div>
+          </div>
+
+          <!-- Barter şərtləri (yalnız Barter) -->
+          <div class="field-group conditional-field" id="barterField">
+            <label for="barterTerms">Barter şərtləri</label>
+            <textarea id="barterTerms" name="barterTerms" placeholder="Nəyə dəyişmək istəyirsiniz? Məs: smartfon, velosiped..."></textarea>
+            <div class="error-msg" id="barterTermsError">Zəhmət olmasa barter şərtlərini qeyd edin.</div>
+          </div>
+
+          <!-- İanə qeydi -->
+          <div class="donate-note" id="donateNote">
+            💚 Bu əşya pulsuz olaraq ianə ediləcək. Qiymət və barter sahələri tələb olunmur.
+          </div>
+        </div>
+
+        <!-- Əlaqə -->
+        <div class="form-block">
+          <div class="form-block-head">
+            <span class="num">05</span>
+            <h3>Əlaqə məlumatı</h3>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="phone">Telefon nömrəsi</label>
+              <input type="tel" id="phone" name="phone" placeholder="+994 XX XXX XX XX">
+              <div class="error-msg" id="phoneError">Düzgün telefon nömrəsi daxil edin (məs: +994501234567).</div>
+            </div>
+            <div class="field-group">
+              <label for="email">E-poçt <span class="opt">(istəyə bağlı)</span></label>
+              <input type="email" id="email" name="email" placeholder="email@nümunə.az">
+              <div class="error-msg" id="emailError">Düzgün e-poçt ünvanı daxil edin.</div>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="agree" name="agree">
+            <label for="agree">Elanımın <a href="faq.html">Qaydalar və Şərtlər</a> ilə uyğun olduğunu təsdiq edirəm.</label>
+          </div>
+          <div class="error-msg" id="agreeError">Davam etmək üçün şərtləri qəbul edin.</div>
+        </div>
+
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-primary btn-lg">Elanı yerləşdir</button>
+          <span class="form-note">Elan bir neçə dəqiqəyə moderasiyadan keçib aktivləşəcək.</span>
+        </div>
+      </form>
+
+      <!-- SIDEBAR -->
+      <aside class="side-preview">
+        <div class="preview-card">
+          <div class="preview-card-thumb" id="previewThumb">
+            <span class="tag tag--sale" id="previewTag">Satış</span>
+            <span class="placeholder" id="previewPlaceholder">Şəkil əlavə etdikdə burada görünəcək</span>
+            <img id="previewThumbImg" style="display:none;" alt="Önizləmə">
+          </div>
+          <div class="preview-card-body">
+            <h4 id="previewTitle">Elanın başlığı burada görünəcək</h4>
+            <div class="preview-card-meta">
+              <span class="preview-card-price" id="previewPrice">—</span>
+              <span class="preview-card-loc" id="previewCity">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tips-card">
+          <h4>Elanı daha güclü et</h4>
+          <ul>
+            <li>İşıqlı, aydın və müxtəlif bucaqlardan şəkillər yüklə</li>
+            <li>Başlıqda əşyanın adı və vəziyyətini qeyd et</li>
+            <li>Real və dəqiq qiymət göstər</li>
+            <li>Telefon nömrəni düzgün formatda yaz</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          İkinci<span style="color:var(--mustard);">Əşyalar</span>
+        </a>
+        <p>İkinci əl əşyaların satışı, barteri və ianəsi üçün Azərbaycanın etibarlı platforması.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="TikTok">tt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Naviqasiya</h5>
+        <ul>
+          <li><a href="index.html">Ana səhifə</a></li>
+          <li><a href="elanlar.html">Elanlar</a></li>
+          <li><a href="elan-yerlesdir.html">Elan yerləşdir</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Şirkət</h5>
+        <ul>
+          <li><a href="haqqimizda.html">Haqqımızda</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Kateqoriyalar</h5>
+        <ul>
+          <li><a href="elanlar.html">Mebel</a></li>
+          <li><a href="elanlar.html">Elektronika</a></li>
+          <li><a href="elanlar.html">Geyim</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Əlaqə</h5>
+        <ul>
+          <li><a href="tel:+994000000000">+994 00 000 00 00</a></li>
+          <li><a href="mailto:info@ikinciesyalar.az">info@ikinciesyalar.az</a></li>
+          <li><a href="elaqe.html">Bakı, Azərbaycan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 İkinciƏşyalar. Bütün hüquqlar qorunur.</span>
+      <span>Yaşıl gələcək üçün — yenidən istifadə et.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= SUCCESS MODAL ================= -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">✓</div>
+    <h3>Elan uğurla göndərildi!</h3>
+    <p>Elanınız qısa müddət ərzində yoxlanılıb aktivləşdiriləcək. Təşəkkür edirik!</p>
+    <button class="btn btn-primary" id="successCloseBtn">Ana səhifəyə qayıt</button>
+  </div>
+</div>
+
+<script>
+  /* ---------- Mobile menu ---------- */
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    burgerBtn.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ---------- Type selector ---------- */
+  const typeOptions = document.querySelectorAll('.type-option');
+  const priceField = document.getElementById('priceField');
+  const barterField = document.getElementById('barterField');
+  const donateNote = document.getElementById('donateNote');
+  const previewTag = document.getElementById('previewTag');
+  const previewPrice = document.getElementById('previewPrice');
+  const TYPE_LABEL = {sale:'Satış', barter:'Barter', donate:'İanə'};
+
+  function currentType(){
+    return document.querySelector('input[name="listingType"]:checked').value;
+  }
+
+  function updateTypeUI(){
+    const type = currentType();
+    typeOptions.forEach(opt => opt.classList.toggle('selected', opt.querySelector('input').checked));
+
+    priceField.classList.toggle('show', type === 'sale');
+    barterField.classList.toggle('show', type === 'barter');
+    donateNote.classList.toggle('show', type === 'donate');
+
+    previewTag.className = 'tag tag--' + type;
+    previewTag.textContent = TYPE_LABEL[type];
+
+    updatePreviewPrice();
+    clearError('price'); clearError('barterTerms');
+  }
+
+  typeOptions.forEach(opt => {
+    opt.querySelector('input').addEventListener('change', updateTypeUI);
+  });
+
+  /* ---------- Image upload ---------- */
+  const uploadZone = document.getElementById('uploadZone');
+  const imageInput = document.getElementById('imageInput');
+  const previewGrid = document.getElementById('previewGrid');
+  const previewThumb = document.getElementById('previewThumb');
+  const previewThumbImg = document.getElementById('previewThumbImg');
+  const previewPlaceholder = document.getElementById('previewPlaceholder');
+  const MAX_IMAGES = 5;
+  let uploadedImages = [];
+
+  uploadZone.addEventListener('click', () => imageInput.click());
+  uploadZone.addEventListener('dragover', (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
+  imageInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+  function handleFiles(fileList){
+    const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+    files.forEach(file => {
+      if (uploadedImages.length >= MAX_IMAGES) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadedImages.push({src: e.target.result, name: file.name});
+        renderPreviews();
+      };
+      reader.readAsDataURL(file);
+    });
+    imageInput.value = '';
+  }
+
+  function renderPreviews(){
+    previewGrid.innerHTML = uploadedImages.map((img, i) => `
+      <div class="preview-item">
+        <img src="${img.src}" alt="${img.name}">
+        ${i === 0 ? '<span class="cover-badge">Əsas</span>' : ''}
+        <button type="button" class="preview-remove" data-index="${i}" aria-label="Şəkli sil">✕</button>
+      </div>
+    `).join('');
+
+    previewGrid.querySelectorAll('.preview-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        uploadedImages.splice(parseInt(btn.dataset.index, 10), 1);
+        renderPreviews();
+      });
+    });
+
+    if (uploadedImages.length > 0){
+      previewThumbImg.src = uploadedImages[0].src;
+      previewThumbImg.style.display = 'block';
+      previewPlaceholder.style.display = 'none';
+      clearError('image');
+    } else {
+      previewThumbImg.style.display = 'none';
+      previewPlaceholder.style.display = 'block';
+    }
+  }
+
+  /* ---------- Live sidebar preview ---------- */
+  const titleInput = document.getElementById('title');
+  const priceInput = document.getElementById('price');
+  const cityInput = document.getElementById('city');
+  const previewTitle = document.getElementById('previewTitle');
+  const previewCity = document.getElementById('previewCity');
+
+  titleInput.addEventListener('input', () => {
+    previewTitle.textContent = titleInput.value.trim() || 'Elanın başlığı burada görünəcək';
+  });
+  cityInput.addEventListener('change', () => {
+    previewCity.textContent = cityInput.value || '—';
+  });
+  priceInput.addEventListener('input', updatePreviewPrice);
+
+  function updatePreviewPrice(){
+    const type = currentType();
+    if (type === 'sale'){
+      previewPrice.textContent = priceInput.value ? (priceInput.value + ' AZN') : '0 AZN';
+    } else if (type === 'barter'){
+      previewPrice.textContent = 'Barter';
+    } else {
+      previewPrice.textContent = 'Pulsuz';
+    }
+  }
+
+  /* ---------- Validation ---------- */
+  const form = document.getElementById('listingForm');
+
+  function setError(field, hasError){
+    const input = document.getElementById(field);
+    const msg = document.getElementById(field + 'Error');
+    if (input) input.classList.toggle('error', hasError);
+    if (msg) msg.classList.toggle('show', hasError);
+  }
+  function clearError(field){ setError(field, false); }
+
+  function validatePhone(value){
+    const cleaned = value.replace(/[\s\-()]/g, '');
+    return /^(\+?994|0)?\d{9}$/.test(cleaned) && cleaned.replace(/\D/g,'').length >= 9;
+  }
+  function validateEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    const type = currentType();
+
+    // Images
+    if (uploadedImages.length === 0){ setError('image', true); valid = false; } else clearError('image');
+
+    // Title
+    if (titleInput.value.trim().length < 5){ setError('title', true); valid = false; } else clearError('title');
+
+    // Description
+    const desc = document.getElementById('description');
+    if (desc.value.trim().length < 15){ setError('description', true); valid = false; } else clearError('description');
+
+    // Category
+    const category = document.getElementById('category');
+    if (!category.value){ setError('category', true); valid = false; } else clearError('category');
+
+    // City
+    if (!cityInput.value){ setError('city', true); valid = false; } else clearError('city');
+
+    // Condition
+    const condition = document.getElementById('condition');
+    if (!condition.value){ setError('condition', true); valid = false; } else clearError('condition');
+
+    // Type-specific
+    if (type === 'sale'){
+      if (!priceInput.value || parseFloat(priceInput.value) <= 0){ setError('price', true); valid = false; } else clearError('price');
+      clearError('barterTerms');
+    } else if (type === 'barter'){
+      const barterTerms = document.getElementById('barterTerms');
+      if (barterTerms.value.trim().length < 5){ setError('barterTerms', true); valid = false; } else clearError('barterTerms');
+      clearError('price');
+    } else {
+      clearError('price'); clearError('barterTerms');
+    }
+
+    // Phone
+    const phone = document.getElementById('phone');
+    if (!validatePhone(phone.value)){ setError('phone', true); valid = false; } else clearError('phone');
+
+    // Email (optional but must be valid if filled)
+    const email = document.getElementById('email');
+    if (email.value.trim() !== '' && !validateEmail(email.value)){ setError('email', true); valid = false; } else clearError('email');
+
+    // Agree
+    const agree = document.getElementById('agree');
+    if (!agree.checked){ setError('agree', true); valid = false; } else clearError('agree');
+
+    if (!valid){
+      const firstError = form.querySelector('.error, .error-msg.show');
+      if (firstError) firstError.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    // Success
+    document.getElementById('successOverlay').classList.add('show');
+  });
+
+  document.getElementById('successCloseBtn').addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+
+  /* Clear individual field errors while typing */
+  ['title','description','category','city','condition','price','barterTerms','phone','email','agree'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el){
+      el.addEventListener('input', () => clearError(id));
+      el.addEventListener('change', () => clearError(id));
+    }
+  });
+
+  updateTypeUI();
+</script>
+
+</body>
+</html>

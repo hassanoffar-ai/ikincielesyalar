@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İkinciƏşyalar — Satış, Barter, İanə</title>
+<meta name="description" content="İkinci əl əşyaların satışı, barteri və ianəsi üçün platforma">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#1B2420;
+    --ink-soft:#3A443C;
+    --paper:#ECE7DA;
+    --paper-high:#F5F2E8;
+    --moss:#445D48;
+    --moss-deep:#31432F;
+    --rust:#B5502D;
+    --rust-deep:#943F22;
+    --mustard:#D6A536;
+    --line:#C9BFA0;
+    --line-soft:#DCD5BF;
+    --white:#FFFFFF;
+
+    --font-display:'Fraunces', serif;
+    --font-body:'Manrope', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+
+    --radius:14px;
+    --shadow-card: 0 1px 2px rgba(27,36,32,0.06), 0 8px 24px -12px rgba(27,36,32,0.18);
+    --shadow-lift: 0 4px 8px rgba(27,36,32,0.08), 0 20px 40px -16px rgba(27,36,32,0.28);
+    --container: 1200px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  :focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14.5px;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--rust);
+    color:var(--paper-high);
+  }
+  .btn-primary:hover{
+    background:var(--rust-deep);
+    transform:translateY(-1px);
+    box-shadow:var(--shadow-lift);
+  }
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{
+    background:var(--ink);
+    color:var(--paper-high);
+  }
+  .btn-outline-light{
+    background:transparent;
+    border-color:rgba(236,231,218,0.5);
+    color:var(--paper-high);
+  }
+  .btn-outline-light:hover{
+    background:var(--paper-high);
+    color:var(--ink);
+    border-color:var(--paper-high);
+  }
+  .btn-sm{padding:9px 18px;font-size:13px;}
+  .btn:active{transform:scale(0.97);}
+
+  /* ---------- Tag badge (signature element) ---------- */
+  .tag{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:5px 14px 5px 20px;
+    border-radius:3px 10px 10px 3px;
+    color:var(--paper-high);
+  }
+  .tag::before{
+    content:"";
+    position:absolute;
+    left:8px;
+    top:50%;
+    transform:translateY(-50%);
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.75);
+  }
+  .tag--sale{background:var(--moss);}
+  .tag--barter{background:var(--mustard); color:var(--ink);}
+  .tag--barter::before{background:rgba(27,36,32,0.55);}
+  .tag--donate{background:var(--rust);}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(236,231,218,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    gap:24px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:21px;
+    color:var(--ink);
+    flex-shrink:0;
+  }
+  .logo-mark{
+    width:34px;
+    height:34px;
+    border-radius:8px 8px 8px 2px;
+    background:var(--moss);
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:var(--paper);
+    border-radius:50%;
+    top:7px;
+    left:7px;
+  }
+  .logo span{color:var(--rust);}
+
+  .main-nav{
+    display:flex;
+    align-items:center;
+    gap:2px;
+  }
+  .main-nav a{
+    padding:10px 16px;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    border-radius:999px;
+    transition:background .16s ease, color .16s ease;
+  }
+  .main-nav a:hover{
+    background:rgba(27,36,32,0.06);
+    color:var(--ink);
+  }
+  .main-nav a.active{
+    color:var(--ink);
+    background:rgba(27,36,32,0.08);
+  }
+
+  .header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+  }
+
+  .burger{
+    display:none;
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:transparent;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .burger span, .burger span::before, .burger span::after{
+    content:"";
+    display:block;
+    width:19px;
+    height:2px;
+    background:var(--ink);
+    position:relative;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .burger span::before{position:absolute; top:-6px;}
+  .burger span::after{position:absolute; top:6px;}
+  .burger.open span{background:transparent;}
+  .burger.open span::before{transform:translateY(6px) rotate(45deg);}
+  .burger.open span::after{transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-nav{
+    display:none;
+    flex-direction:column;
+    padding:8px 32px 20px;
+    border-bottom:1px solid var(--line);
+    background:var(--paper-high);
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{
+    padding:13px 4px;
+    font-weight:600;
+    font-size:15.5px;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--ink-soft);
+  }
+  .mobile-nav a:last-of-type{border-bottom:none;}
+  .mobile-nav .btn{margin-top:14px; width:100%;}
+
+  @media (max-width: 960px){
+    .main-nav{display:none;}
+    .burger{display:flex;}
+    .header-actions .btn-ghost{display:none;}
+  }
+  @media (max-width: 560px){
+    .header-inner{padding:14px 20px;}
+    .header-actions .btn-primary span.long{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 96px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 0%, rgba(214,165,54,0.16), transparent 60%),
+      radial-gradient(ellipse 50% 60% at 5% 100%, rgba(68,93,72,0.14), transparent 60%);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--moss-deep);
+    background:rgba(68,93,72,0.1);
+    padding:7px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--rust);
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 60px);
+    line-height:1.05;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--rust);
+  }
+  .hero p.lead{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:520px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  .hero-stats{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .hero-stats .stat b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:26px;
+    color:var(--ink);
+  }
+  .hero-stats .stat span{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-family:var(--font-mono);
+    letter-spacing:.02em;
+  }
+
+  /* Hero visual: stacked tag cards */
+  .hero-visual{
+    position:relative;
+    height:420px;
+  }
+  .float-card{
+    position:absolute;
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-card);
+    padding:16px;
+    width:220px;
+  }
+  .float-card img{
+    border-radius:8px;
+    height:130px;
+    width:100%;
+    object-fit:cover;
+    margin-bottom:12px;
+  }
+  .float-card .fc-title{
+    font-weight:700;
+    font-size:14.5px;
+    margin-bottom:4px;
+  }
+  .float-card .fc-price{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--rust);
+    font-weight:600;
+  }
+  .fc-1{top:0; left:10%; transform:rotate(-4deg); z-index:2;}
+  .fc-2{bottom:10px; right:0; transform:rotate(5deg); z-index:1;}
+  .fc-3{
+    top:120px; right:20%;
+    width:auto;
+    padding:12px 18px;
+    display:flex; align-items:center; gap:10px;
+    transform:rotate(-2deg);
+    z-index:3;
+  }
+  .fc-3 .dot{width:10px;height:10px;border-radius:50%; background:var(--mustard);}
+
+  @media (max-width: 900px){
+    .hero-grid{grid-template-columns:1fr; gap:44px;}
+    .hero-visual{height:340px; max-width:420px; margin:0 auto;}
+  }
+
+  /* ---------- Search panel ---------- */
+  .search-panel{
+    position:relative;
+    z-index:5;
+    margin-top:-52px;
+    margin-bottom:64px;
+  }
+  .search-card{
+    background:var(--ink);
+    border-radius:18px;
+    padding:22px;
+    box-shadow:var(--shadow-lift);
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr auto;
+    gap:12px;
+  }
+  .field{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+  }
+  .field label{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:rgba(236,231,218,0.55);
+  }
+  .field input, .field select{
+    background:rgba(236,231,218,0.08);
+    border:1px solid rgba(236,231,218,0.16);
+    border-radius:10px;
+    padding:12px 14px;
+    color:var(--paper-high);
+    font-family:var(--font-body);
+    font-size:14.5px;
+    font-weight:600;
+  }
+  .field input::placeholder{color:rgba(236,231,218,0.45); font-weight:500;}
+  .field select{appearance:none; cursor:pointer;}
+  .field input:focus, .field select:focus{
+    outline:none;
+    border-color:var(--rust);
+    background:rgba(236,231,218,0.12);
+  }
+  .search-btn{
+    align-self:end;
+    background:var(--rust);
+    color:var(--paper-high);
+    border:none;
+    border-radius:10px;
+    padding:0 26px;
+    height:47px;
+    font-weight:700;
+    font-size:14.5px;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .search-btn:hover{background:var(--rust-deep); transform:translateY(-1px);}
+
+  @media (max-width:860px){
+    .search-card{grid-template-columns:1fr 1fr;}
+    .search-btn{grid-column:1 / -1;}
+  }
+  @media (max-width:560px){
+    .search-card{grid-template-columns:1fr; padding:18px;}
+  }
+
+  /* ---------- Sections generic ---------- */
+  section{padding:64px 0;}
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:36px;
+    flex-wrap:wrap;
+  }
+  .section-head .kicker{
+    font-family:var(--font-mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--rust);
+    display:block;
+    margin-bottom:10px;
+  }
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);}
+  .section-head p{color:var(--ink-soft); margin-top:8px; max-width:460px;}
+  .see-all{
+    font-weight:700;
+    font-size:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:var(--ink);
+    border-bottom:2px solid var(--rust);
+    padding-bottom:2px;
+    flex-shrink:0;
+  }
+
+  /* ---------- Categories ---------- */
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:14px;
+  }
+  .cat-card{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 14px;
+    text-align:center;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .cat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--shadow-card);
+    border-color:var(--moss);
+  }
+  .cat-icon{
+    width:48px; height:48px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(68,93,72,0.1);
+    font-size:21px;
+  }
+  .cat-card span{
+    display:block;
+    font-weight:700;
+    font-size:13.5px;
+  }
+  .cat-card small{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-top:3px;
+  }
+  @media (max-width:960px){.cat-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:560px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- Listings ---------- */
+  .listing-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .listing-card{
+    background:var(--paper-high);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .listing-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-lift);
+  }
+  .listing-thumb{
+    position:relative;
+    height:170px;
+    overflow:hidden;
+  }
+  .listing-thumb img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .listing-card:hover .listing-thumb img{transform:scale(1.06);}
+  .listing-thumb .tag{
+    position:absolute;
+    top:12px; left:12px;
+  }
+  .listing-body{padding:16px;}
+  .listing-body h4{font-size:15.5px; margin-bottom:6px; line-height:1.3;}
+  .listing-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:12px;
+  }
+  .listing-price{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:15px;
+    color:var(--moss-deep);
+  }
+  .listing-loc{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  @media (max-width:1080px){.listing-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.listing-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Three-way section (Sale/Barter/Donate) ---------- */
+  .modes{background:var(--paper-high); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .modes-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .mode-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:32px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .mode-card::before{
+    content:"";
+    position:absolute;
+    top:-40px; right:-40px;
+    width:130px; height:130px;
+    border-radius:50%;
+    opacity:.14;
+  }
+  .mode-card.sale::before{background:var(--moss);}
+  .mode-card.barter::before{background:var(--mustard);}
+  .mode-card.donate::before{background:var(--rust);}
+  .mode-num{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.06em;
+  }
+  .mode-card h3{
+    font-size:24px;
+    margin:14px 0 12px;
+  }
+  .mode-card p{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin-bottom:22px;
+    max-width:320px;
+  }
+  .mode-link{
+    font-weight:700;
+    font-size:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+  }
+  .mode-card.sale .mode-link{color:var(--moss-deep);}
+  .mode-card.barter .mode-link{color:#8A6A17;}
+  .mode-card.donate .mode-link{color:var(--rust-deep);}
+  .mode-link svg{transition:transform .18s ease;}
+  .mode-card:hover .mode-link svg{transform:translateX(4px);}
+
+  @media (max-width:900px){.modes-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Advantages ---------- */
+  .adv-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:26px;
+  }
+  .adv-card{
+    padding:6px 0;
+  }
+  .adv-num{
+    font-family:var(--font-display);
+    font-size:15px;
+    color:var(--rust);
+    margin-bottom:16px;
+    display:block;
+  }
+  .adv-card h4{font-size:17px; margin-bottom:10px;}
+  .adv-card p{font-size:14px; color:var(--ink-soft);}
+  @media (max-width:900px){.adv-grid{grid-template-columns:repeat(2,1fr); row-gap:36px;}}
+  @media (max-width:560px){.adv-grid{grid-template-columns:1fr;}}
+
+  /* ---------- CTA strip ---------- */
+  .cta-strip{
+    background:var(--ink);
+    border-radius:22px;
+    padding:52px 44px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-strip::after{
+    content:"";
+    position:absolute;
+    right:-60px; bottom:-80px;
+    width:260px; height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(214,165,54,0.28), transparent 70%);
+  }
+  .cta-strip h3{
+    color:var(--paper-high);
+    font-size:clamp(22px,3vw,30px);
+    max-width:480px;
+  }
+  .cta-strip p{color:rgba(236,231,218,0.65); margin-top:10px; font-size:14.5px;}
+  .cta-strip-actions{display:flex; gap:12px; flex-wrap:wrap; position:relative; z-index:2;}
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    background:var(--ink);
+    color:rgba(236,231,218,0.75);
+    padding:72px 0 28px;
+    margin-top:80px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.6fr repeat(4,1fr);
+    gap:36px;
+    padding-bottom:48px;
+    border-bottom:1px solid rgba(236,231,218,0.14);
+  }
+  .footer-brand .logo{color:var(--paper-high);}
+  .footer-brand p{
+    font-size:14px;
+    line-height:1.7;
+    margin:16px 0 20px;
+    max-width:280px;
+    color:rgba(236,231,218,0.6);
+  }
+  .footer-social{
+    display:flex; gap:10px;
+  }
+  .footer-social a{
+    width:36px; height:36px;
+    border:1px solid rgba(236,231,218,0.2);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+    transition:background .16s ease, border-color .16s ease;
+  }
+  .footer-social a:hover{background:rgba(236,231,218,0.1); border-color:rgba(236,231,218,0.4);}
+  .footer-col h5{
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:var(--paper-high);
+    margin-bottom:18px;
+  }
+  .footer-col ul li{margin-bottom:11px;}
+  .footer-col a{
+    font-size:14px;
+    color:rgba(236,231,218,0.65);
+    transition:color .15s ease;
+  }
+  .footer-col a:hover{color:var(--paper-high);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:26px;
+    font-size:12.5px;
+    color:rgba(236,231,218,0.45);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  @media (max-width:900px){
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .footer-grid{grid-template-columns:1fr; gap:30px;}
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:768px){
+    .wrap{padding:0 20px;}
+    .hero{padding:44px 0 64px;}
+    .search-panel{margin-top:-36px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a href="index.html" class="logo">
+      <span class="logo-mark" aria-hidden="true"></span>
+      İkinci<span>Əşyalar</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Əsas naviqasiya">
+      <a href="index.html" class="active">Ana səhifə</a>
+      <a href="elanlar.html">Elanlar</a>
+      <a href="elan-yerlesdir.html">Elan yerləşdir</a>
+      <a href="haqqimizda.html">Haqqımızda</a>
+      <a href="faq.html">FAQ</a>
+      <a href="elaqe.html">Əlaqə</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="haqqimizda.html" class="btn btn-ghost btn-sm">Giriş et</a>
+      <a href="elan-yerlesdir.html" class="btn btn-primary btn-sm"><span class="long">+ </span>Elan yerləşdir</a>
+      <button class="burger" id="burgerBtn" aria-label="Menyunu aç" aria-expanded="false" aria-controls="mobileNav">
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobil naviqasiya">
+    <a href="index.html">Ana səhifə</a>
+    <a href="elanlar.html">Elanlar</a>
+    <a href="elan-yerlesdir.html">Elan yerləşdir</a>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="faq.html">FAQ</a>
+    <a href="elaqe.html">Əlaqə</a>
+    <a href="elan-yerlesdir.html" class="btn btn-primary">+ Elan yerləşdir</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal in">
+        <span class="eyebrow">Yeni həyat — köhnə əşyalara</span>
+        <h1>Evindəki əşya <em>başqasının</em><br>axtardığı xəzinədir</h1>
+        <p class="lead">Artıq işlətmədiyin əşyaları sat, dəyişdir və ya ehtiyacı olana bağışla. İkinci əl bazarı sadə, təhlükəsiz və pulsuz.</p>
+        <div class="hero-ctas">
+          <a href="elan-yerlesdir.html" class="btn btn-primary">Elan yerləşdir</a>
+          <a href="elanlar.html" class="btn btn-ghost">Elanlara bax</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>18 400+</b><span>AKTİV ELAN</span></div>
+          <div class="stat"><b>6 200+</b><span>UĞURLU BARTER</span></div>
+          <div class="stat"><b>3 100+</b><span>İANƏ EDİLİB</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal in">
+        <div class="float-card fc-1">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&q=80" alt="Vintage stul">
+          <div class="fc-title">Vintage taxta stul</div>
+          <div class="fc-price">45 AZN</div>
+        </div>
+        <div class="float-card fc-2">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=80" alt="Kitab kolleksiyası">
+          <div class="fc-title">Kitab dəsti (12 ədəd)</div>
+          <div class="fc-price">Barter</div>
+        </div>
+        <div class="float-card fc-3">
+          <span class="dot"></span>
+          <div>
+            <div class="fc-title" style="margin-bottom:0;">2 dəq öncə ianə edildi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEARCH PANEL ================= -->
+<div class="search-panel wrap">
+  <form class="search-card" id="searchForm">
+    <div class="field">
+      <label for="q">Nə axtarırsan?</label>
+      <input type="text" id="q" name="q" placeholder="Məs: velosiped, divan, kitab...">
+    </div>
+    <div class="field">
+      <label for="cat">Kateqoriya</label>
+      <select id="cat" name="cat">
+        <option value="">Bütün kateqoriyalar</option>
+        <option>Mebel</option>
+        <option>Elektronika</option>
+        <option>Geyim</option>
+        <option>Kitablar</option>
+        <option>Uşaq əşyaları</option>
+        <option>Ev əşyaları</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="city">Şəhər</label>
+      <select id="city" name="city">
+        <option value="">Bütün şəhərlər</option>
+        <option>Bakı</option>
+        <option>Gəncə</option>
+        <option>Sumqayıt</option>
+        <option>Şəki</option>
+        <option>Lənkəran</option>
+      </select>
+    </div>
+    <button type="submit" class="search-btn">Axtar</button>
+  </form>
+</div>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="categories">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Naviqasiya</span>
+        <h2>Kateqoriyalar üzrə axtar</h2>
+      </div>
+      <a href="elanlar.html" class="see-all">Hamısına bax →</a>
+    </div>
+
+    <div class="cat-grid reveal">
+      <a href="elanlar.html" class="cat-card">
+        <div class="cat-icon">🛋️</div>
+        <span>Mebel</span>
+        <small>2 340 elan</small>
+      </a>
+      <a href="elanlar.html" class="cat-card">
+        <div class="cat-icon">📱</div>
+        <span>Elektronika</span>
+        <small>3 810 elan</small>
+      </a>
+      <a href="elanlar.html" class="cat-card">
+        <div class="cat-icon">👕</div>
+        <span>Geyim</span>
+        <small>4 920 elan</small>
+      </a>
+      <a href="elanlar.html" class="cat-card">
+        <div class="cat-icon">📚</div>
+        <span>Kitablar</span>
+        <small>1 560 elan</small>
+      </a>
+      <a href="elanlar.html" class="cat-card">
+        <div class="cat-icon">🧸</div>
+        <span>Uşaq əşyaları</span>
+        <small>2 105 elan</small>
+      </a>
+      <a href="elanlar.html" class="cat-card">
+        <div class="cat-icon">🏺</div>
+        <span>Ev əşyaları</span>
+        <small>3 340 elan</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SON ELANLAR ================= -->
+<section class="latest">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Təzəcə əlavə olunub</span>
+        <h2>Son elanlar</h2>
+        <p>Platformamıza son 24 saat ərzində əlavə edilmiş elanlar.</p>
+      </div>
+      <a href="elanlar.html" class="see-all">Bütün elanlar →</a>
+    </div>
+
+    <div class="listing-grid reveal">
+      <article class="listing-card">
+        <div class="listing-thumb">
+          <span class="tag tag--sale">Satış</span>
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80" alt="Dəri kreslo">
+        </div>
+        <div class="listing-body">
+          <h4>Dəri kreslo, qəhvəyi rəng</h4>
+          <div class="listing-meta">
+            <span class="listing-price">120 AZN</span>
+            <span class="listing-loc">Bakı, Nərimanov</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="listing-card">
+        <div class="listing-thumb">
+          <span class="tag tag--barter">Barter</span>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Idman velosipedi">
+        </div>
+        <div class="listing-body">
+          <h4>Dağ velosipedi, 26"</h4>
+          <div class="listing-meta">
+            <span class="listing-price">Telefon ilə</span>
+            <span class="listing-loc">Gəncə</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="listing-card">
+        <div class="listing-thumb">
+          <span class="tag tag--donate">İanə</span>
+          <img src="https://images.unsplash.com/photo-1519874179391-88d17e2ed0d9?w=500&q=80" alt="Uşaq geyimləri">
+        </div>
+        <div class="listing-body">
+          <h4>Uşaq geyimləri, 2-4 yaş</h4>
+          <div class="listing-meta">
+            <span class="listing-price">Pulsuz</span>
+            <span class="listing-loc">Sumqayıt</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="listing-card">
+        <div class="listing-thumb">
+          <span class="tag tag--sale">Satış</span>
+          <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=500&q=80" alt="Qulaqlıq">
+        </div>
+        <div class="listing-body">
+          <h4>Simsiz qulaqlıq, orijinal</h4>
+          <div class="listing-meta">
+            <span class="listing-price">65 AZN</span>
+            <span class="listing-loc">Bakı, Yasamal</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SATIŞ / BARTER / İANƏ ================= -->
+<section class="modes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Necə işləyir</span>
+        <h2>Üç fərqli yol, bir platforma</h2>
+      </div>
+    </div>
+
+    <div class="modes-grid reveal">
+      <div class="mode-card sale">
+        <span class="mode-num">01 — Satış</span>
+        <h3>Sat, pulunu qazan</h3>
+        <p>İşlətmədiyin əşyalara qiymət qoy, alıcı ilə birbaşa razılaş və rahat şəkildə sat.</p>
+        <a href="elanlar.html" class="mode-link">Satış elanlarına bax
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="mode-card barter">
+        <span class="mode-num">02 — Barter</span>
+        <h3>Dəyiş, ehtiyacını qarşıla</h3>
+        <p>Pul xərcləmədən əşyanı əşya ilə dəyiş. İki tərəf də qazansın.</p>
+        <a href="elanlar.html" class="mode-link">Barter elanlarına bax
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="mode-card donate">
+        <span class="mode-num">03 — İanə</span>
+        <h3>Bağışla, kömək et</h3>
+        <p>Lazım olmayan əşyanı ehtiyacı olan ailəyə və ya təşkilata pulsuz bağışla.</p>
+        <a href="elanlar.html" class="mode-link">İanə elanlarına bax
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÜSTÜNLÜKLƏR ================= -->
+<section class="advantages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="kicker">Niyə İkinciƏşyalar</span>
+        <h2>Platformanın üstünlükləri</h2>
+      </div>
+    </div>
+
+    <div class="adv-grid reveal">
+      <div class="adv-card">
+        <span class="adv-num">Sürətli</span>
+        <h4>Elanı 2 dəqiqəyə yerləşdir</h4>
+        <p>Şəkil əlavə et, qısa təsvir yaz və elanın dərhal aktiv olsun.</p>
+      </div>
+      <div class="adv-card">
+        <span class="adv-num">Etibarlı</span>
+        <h4>Yoxlanılmış istifadəçilər</h4>
+        <p>Profil təsdiqi və reytinq sistemi ilə kimlərlə əməkdaşlıq etdiyini bil.</p>
+      </div>
+      <div class="adv-card">
+        <span class="adv-num">Pulsuz</span>
+        <h4>Komissiyasız əməliyyat</h4>
+        <p>Satış, barter və ianə — hər üçü platformada tamamilə ödənişsizdir.</p>
+      </div>
+      <div class="adv-card">
+        <span class="adv-num">Yaşıl</span>
+        <h4>Ətraf mühitə töhfə</h4>
+        <p>Hər dəyişdirilən əşya zibilliyə bir əşya az getməsi deməkdir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA STRIP ================= -->
+<section class="cta-wrap">
+  <div class="wrap">
+    <div class="cta-strip reveal">
+      <div>
+        <h3>Evdə boş yerə duran əşyalar var?</h3>
+        <p>Bir neçə dəqiqəyə elanını yerləşdir, yeni sahibini tap.</p>
+      </div>
+      <div class="cta-strip-actions">
+        <a href="elan-yerlesdir.html" class="btn btn-primary">Elan yerləşdir</a>
+        <a href="haqqimizda.html" class="btn btn-outline-light">Necə işləyir?</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark" aria-hidden="true"></span>
+          İkinci<span style="color:var(--mustard);">Əşyalar</span>
+        </a>
+        <p>İkinci əl əşyaların satışı, barteri və ianəsi üçün Azərbaycanın etibarlı platforması.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="TikTok">tt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Naviqasiya</h5>
+        <ul>
+          <li><a href="index.html">Ana səhifə</a></li>
+          <li><a href="elanlar.html">Elanlar</a></li>
+          <li><a href="elan-yerlesdir.html">Elan yerləşdir</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Şirkət</h5>
+        <ul>
+          <li><a href="haqqimizda.html">Haqqımızda</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="elaqe.html">Əlaqə</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Kateqoriyalar</h5>
+        <ul>
+          <li><a href="elanlar.html">Mebel</a></li>
+          <li><a href="elanlar.html">Elektronika</a></li>
+          <li><a href="elanlar.html">Geyim</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Əlaqə</h5>
+        <ul>
+          <li><a href="tel:+994000000000">+994 00 000 00 00</a></li>
+          <li><a href="mailto:info@ikinciesyalar.az">info@ikinciesyalar.az</a></li>
+          <li><a href="elaqe.html">Bakı, Azərbaycan</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 İkinciƏşyalar. Bütün hüquqlar qorunur.</span>
+      <span>Yaşıl gələcək üçün — yenidən istifadə et.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    burgerBtn.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  // Close mobile menu when a link is clicked
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Search form (demo behaviour — redirects to listings page)
+  const searchForm = document.getElementById('searchForm');
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = document.getElementById('q').value.trim();
+    const cat = document.getElementById('cat').value;
+    const city = document.getElementById('city').value;
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (cat) params.set('cat', cat);
+    if (city) params.set('city', city);
+    window.location.href = 'elanlar.html' + (params.toString() ? ('?' + params.toString()) : '');
+  });
+
+  // Scroll reveal animation
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
